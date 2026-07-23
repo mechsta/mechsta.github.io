@@ -67,3 +67,14 @@ Exactly one development Act was executed. No retry, commit, push, or deployment.
 - GAME Retry cause: rapid multi-key input could compare against stale `direction`; minimal change `script.js` `setDirection()` now compares `opposite[nextDirection]`.
 - Final Claude: static/game/HTTP checks PASS; Node unavailable; Git PATH unavailable (already passed via bundled path); Chrome existing-session/headless attempts produced no output. Browser console and 375/768/1440 rendering remain unverified. Browser retry timed out exit 124, fingerprint `CHROME_FRESH_PROFILE_TIMEOUT_240S`.
 - State: `HITL_REQUIRED`; no `PASSED`, commit, push, deployment, or token-content read. Human needs a browser-capable verification environment before deployment approval.
+
+## Step 7 — 배포 및 공개 URL 회귀 검증 — 2026-07-23
+
+- User approval: explicit request `배포해줘` received before deployment.
+- Pre-deploy: bundled Git confirmed `github_token.txt` ignored and untracked; `claude-code-cli/` excluded from commit because it contains environment setup files.
+- Commit/push: `e4dea29 Complete portfolio and worm game` pushed to `origin/main`.
+- Public URL: `https://mechsta.github.io/`.
+- HTTP: `/`, `/styles.css`, `/script.js` all returned 200.
+- Claude executor/model: Claude Code CLI `2.1.206` / `claude-sonnet-5`; deployed HTML, assets, anchors, controls, and 14 game-logic checks passed. Regression fingerprint: deployed index 4417 bytes; deployed script 5696 bytes.
+- Browser console and 375/768/1440 real rendering were not executed because isolated browser automation was unavailable; no failure was observed, but these remain unverified.
+- Final state: `DEPLOYED` with `DEPLOYED_REGRESSION_PARTIAL`; no token value was read or logged.

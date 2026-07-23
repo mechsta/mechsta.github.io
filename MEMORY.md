@@ -9,7 +9,7 @@
 - Technology: static HTML, CSS, JavaScript only; no backend, framework, external service, or arbitrary asset.
 - Game: Games menu; 2D worm, random Mario-like enemy, arrow keys, WASD, mobile buttons, wall/body/enemy collision.
 - Game extras: food, growth, score, game over, pause, restart, high score, reverse-direction prevention, one timer only.
-- Deployment: not deployed; commit/push/Pages forbidden until explicit user approval.
+- Deployment: deployed to https://mechsta.github.io after explicit user approval.
 
 ## Execution
 - Mode: `CLAUDE_VERIFIER + CODEX_WORKER`; Claude CLI `2.1.206`, selected model `claude-sonnet-5`.
@@ -19,12 +19,12 @@
 - Required verification: HTML/CSS/JS, game behavior, console, internal links, relative paths, HTTP, 375/768/1440px.
 
 ## Current State
-- Status: `HITL_REQUIRED` — browser console/viewport and Node syntax checks are blocked by environment.
+- Status: `DEPLOYED` with regression `PARTIAL` — browser console/viewport and Node syntax checks remain environment-unverified.
 - Completed: Loop 0 docs; Loop 1 full static site/game implementation; GAME retry for rapid reverse input.
 - Claude passed: static structure, game inspection, local HTTP 200, ignored/untracked token filename check.
 - Claude unverified: real browser console/rendering at 375/768/1440; Node syntax execution.
 - Retry: 1; latest product fingerprint is the current `script.js` SHA-256 from Claude report.
-- No commit, push, deployment, or token-content read occurred.
+- Commit/push complete; no browser automation pass; token content was never read by Claude.
 
 ## Guardrails / Acceptance
 - Preserve existing content; do not invent personal data; do not weaken/delete tests.
