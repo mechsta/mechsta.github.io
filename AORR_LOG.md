@@ -78,3 +78,23 @@ Exactly one development Act was executed. No retry, commit, push, or deployment.
 - Claude executor/model: Claude Code CLI `2.1.206` / `claude-sonnet-5`; deployed HTML, assets, anchors, controls, and 14 game-logic checks passed. Regression fingerprint: deployed index 4417 bytes; deployed script 5696 bytes.
 - Browser console and 375/768/1440 real rendering were not executed because isolated browser automation was unavailable; no failure was observed, but these remain unverified.
 - Final state: `DEPLOYED` with `DEPLOYED_REGRESSION_PARTIAL`; no token value was read or logged.
+
+## Step 9 — Change Item 구현 로그 — 2026-07-23
+
+- Start state: current commit `44b3635`, last normal URL `https://mechsta.github.io`, mode `CLAUDE_VERIFIER + CODEX_WORKER`, model `claude-sonnet-5`; no code changes before this loop.
+- Claude baseline: CR-01~CR-06 all `BASELINE_FAIL`; failures were sparse content/placeholders, missing nav discovery, no image asset, no animation/reduced-motion, and browser viewport checks unverified.
+- CR-01: added clearly labeled virtual portfolio content and `[사람 확인 필요]` gates for real career/contact facts. Claude result `PASS`; project-detail advisory resolved by CR-03.
+- CR-03: added Experience/Research nav links and three fictional project cards: Orbit Notes, Quiet Motion, Loop Runner. Claude result `PASS`.
+- CR-02: added hero summary meta, project card visual system/tags/hover, and contact CTAs. Claude result `PASS`.
+- CR-04: generated project-local `assets/hero-workspace.png` with built-in imagegen; no external source, logo, watermark, person, or readable private text. Added relative image reference and Korean alt text. Claude technical result `PASS`; source recorded here as generated project asset.
+- CR-05: added CSS-only hero/card/image motion and `prefers-reduced-motion`; game timer untouched. Claude result `PASS`.
+- CR-06: added tablet/mobile breakpoints, image bounds, body overflow guard, 44px+ button targets, and retained focus styles. Claude static result `PASS`; actual browser/console at 375/768/1440 remains `UNVERIFIED` due environment.
+- No tests were deleted or weakened. No commit, push, or deployment performed in Step 9.
+
+## Step 9 — 전체 회귀 결과
+
+- Claude full regression first attempt: timeout after 240 seconds, fingerprint `CLAUDE_FULL_REGRESSION_TIMEOUT_240S`.
+- Claude concise static regression retry: 18/18 static checks PASS, exit 0; fingerprints `index.html=4AF95CCDE...`, `styles.css=800B90CBE...`, `script.js=228F21A19...`, `hero-workspace.png=762BF8B545...`.
+- Static checks covered content disclaimer, project cards, nav, image/alt/path, game markup, animation, reduced motion, 900/600 breakpoints, overflow, focus/touch, game selectors, PNG validity, external URLs, and token filename-only safety.
+- Browser console/375/768/1440 rendering and Node syntax were not executed in this final pass; existing environment limitation remains. They are not claimed as passed.
+- Final Step 9 state: `HITL_REQUIRED`; no commit, push, or redeploy. Required next action: run browser-capable Claude verification, then reassess `DEPLOY_APPROVAL_REQUIRED`.

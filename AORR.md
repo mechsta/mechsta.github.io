@@ -128,3 +128,7 @@ Every baseline, retry, fallback, and final verification record must include: exe
 - Each retry addresses one cause and changes the minimum file set.
 - Tests must not be deleted or weakened.
 - `PASSED` requires the full Claude suite; otherwise use `RETRYING`, `CODEX_FALLBACK`, `HITL_REQUIRED`, or `BLOCKED` as applicable.
+
+## Step 8 Change Request 실행 순서
+
+`CHANGE_REQUEST.md`의 CR-01부터 CR-07까지 의존성 순서로 진행한다. 먼저 가상 콘텐츠 표기·공개 범위·사진/애니메이션 자산 사용권을 사람 확인하고, 이후 콘텐츠 구조·시각 개선·자산·모션·반응형을 구현한다. 모든 Claude 검증 통과 후 별도 배포 승인을 받는다.
