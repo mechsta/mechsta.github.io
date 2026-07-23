@@ -61,9 +61,16 @@ function resetGame() {
 
 function drawCell(position, color, radius = 0.25) {
   context.fillStyle = color;
-  context.beginPath();
-  context.roundRect(position.x * cellSize + 2, position.y * cellSize + 2, cellSize - 4, cellSize - 4, cellSize * radius);
-  context.fill();
+  const x = position.x * cellSize + 2;
+  const y = position.y * cellSize + 2;
+  const size = cellSize - 4;
+  if (typeof context.roundRect === 'function') {
+    context.beginPath();
+    context.roundRect(x, y, size, size, cellSize * radius);
+    context.fill();
+  } else {
+    context.fillRect(x, y, size, size);
+  }
 }
 
 function draw() {
