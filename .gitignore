@@ -1,0 +1,4 @@
+env_settings.txt
+github_token.txt
+.git-deploy/
+claude-code-cli/
